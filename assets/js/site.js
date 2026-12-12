@@ -115,26 +115,35 @@
   }
 
   function setView(name) {
-    $all(".view-tab").forEach(function (tab) {
+    $all(".view-tab[data-view]").forEach(function (tab) {
       var on = tab.getAttribute("data-view") === name;
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
     });
-    $all(".view-panel").forEach(function (panel) {
+    $all(".view-panel[data-view]").forEach(function (panel) {
       var on = panel.getAttribute("data-view") === name;
       panel.hidden = !on;
     });
   }
 
-  function initViews() {
-    var tabs = $all(".view-tab");
+  /* Sub-tabs inside "Build Your Own Hookah": Build Your Own vs. Choose your
+     Manufacturer. Same tablist/tabpanel a11y pattern as the top-level
+     Hookah views (aria-selected, roving tabindex, arrow-key nav). */
+  function setSubView(name) {
+    $all(".view-tab[data-subview]").forEach(function (tab) {
+      var on = tab.getAttribute("data-subview") === name;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    $all(".view-panel[data-subview]").forEach(function (panel) {
+      var on = panel.getAttribute("data-subview") === name;
+      panel.hidden = !on;
+    });
+  }
+
+  function initTabGroup(tabs, onSelect) {
     tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () {
-        var view = tab.getAttribute("data-view");
-        var hash = view === "build" ? "#hookah-build" : view === "makers" ? "#hookah-makers" : "#hookah";
-        if (location.hash === hash) setView(view);
-        else location.hash = hash;
-      });
+      tab.addEventListener("click", function () { onSelect(tab); });
       tab.addEventListener("keydown", function (e) {
         var next = index;
         if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
@@ -149,18 +158,35 @@
     });
   }
 
+  function initViews() {
+    initTabGroup($all(".view-tab[data-view]"), function (tab) {
+      var view = tab.getAttribute("data-view");
+      var hash = view === "build" ? "#hookah-build" : "#hookah";
+      if (location.hash === hash) setView(view);
+      else location.hash = hash;
+    });
+    initTabGroup($all(".view-tab[data-subview]"), function (tab) {
+      var sub = tab.getAttribute("data-subview");
+      var hash = sub === "makers" ? "#hookah-makers" : "#hookah-build";
+      if (location.hash === hash) setSubView(sub);
+      else location.hash = hash;
+    });
+  }
+
   function applyHash() {
     var raw = decodeURIComponent((location.hash || "#welcome").replace(/^#/, ""));
     closeNav();
     if (raw === "build" || raw.indexOf("hookah-build") === 0) {
       setView("build");
+      setSubView("builder");
       applyMixFromHash(raw);
       scrollToId("hookah");
       setCurrent("hookah");
       return;
     }
     if (raw === "hookah-makers") {
-      setView("makers");
+      setView("build");
+      setSubView("makers");
       scrollToId("hookah");
       setCurrent("hookah");
       return;
@@ -193,6 +219,17 @@
     });
   }
 
+  function populateReserveHookahSelect() {
+    var select = document.getElementById("reserve-hookah");
+    if (!select) return;
+    catalog.forEach(function (item) {
+      var opt = document.createElement("option");
+      opt.value = item.name;
+      opt.textContent = item.maker ? item.name + " \u2014 " + item.maker : item.name;
+      select.appendChild(opt);
+    });
+  }
+
   function estimate(items) {
     if (!items.length) return null;
     var specialty = items.some(function (i) { return i.tier === "specialty"; });
@@ -201,20 +238,20 @@
       return {
         price: 48,
         name: "Specialty bowl",
-        detail: "Darkside or MustHave is included, so the estimate follows the $48 specialty listing."
+        detail: "Darkside, MustHave, or Tangiers is included, so the estimate follows the 48 specialty listing."
       };
     }
     if (classic46) {
       return {
         price: 46,
         name: "Classic bowl",
-        detail: "Blue Mist or Strawberry Margarita is included, so the estimate follows the $46 classic listing."
+        detail: "Blue Mist or Strawberry Margarita is included, so the estimate follows the 46 classic listing."
       };
     }
     return {
       price: 40,
       name: "Standard bowl",
-      detail: "Estimated from the $40 signature and classic listings. Your server confirms the bowl."
+      detail: "Estimated from the 40 signature and classic listings. Your server confirms the bowl."
     };
   }
 
@@ -229,9 +266,9 @@
       lines.push((i + 1) + ". " + item.name + " — " + item.maker);
     });
     lines.push("");
-    if (est) lines.push("Estimated bowl: $" + est.price + " (" + est.name + ")");
+    if (est) lines.push("Estimated bowl: " + est.price + " (" + est.name + ")");
     if (est) lines.push(est.detail);
-    lines.push("Repack, if you are already seated: $25 standard / $30 specialty.");
+    lines.push("Repack, if you are already seated: 25 standard / 30 specialty.");
     lines.push("Your server confirms the bowl. 21+ with valid ID.");
     return lines.join("\n");
   }
@@ -291,12 +328,12 @@
       var small = document.createElement("small");
       small.textContent = est ? est.name : "Bowl estimate";
       price.appendChild(small);
-      price.appendChild(document.createTextNode(est ? "$" + est.price : "—"));
+      price.appendChild(document.createTextNode(est ? String(est.price) : "—"));
     }
     if (detail) {
       detail.textContent = est
-        ? est.detail + " Repack, if you are already seated: $25 standard / $30 specialty."
-        : "Add up to four flavors. A standard mix estimates at $40. Darkside or MustHave moves the bowl to $48.";
+        ? est.detail + " Repack, if you are already seated: 25 standard / 30 specialty."
+        : "Add up to four flavors. A standard mix estimates at 40. Darkside, MustHave, or Tangiers moves the bowl to 48.";
     }
     $all(".flavor-btn").forEach(function (btn) {
       var on = bowl.some(function (item) { return item.name === btn.getAttribute("data-name"); });
@@ -1079,6 +1116,7 @@
     initSpy();
     initViews();
     initBuilder();
+    populateReserveHookahSelect();
     initReserve();
     initCatering();
     initPlaylist();

@@ -145,7 +145,8 @@
             "name": "Specialty flavors",
             "hasMenuItem": [
               {"@type": "MenuItem", "name": "Darkside", "offers": {"@type": "Offer", "price": "48", "priceCurrency": "USD"}},
-              {"@type": "MenuItem", "name": "MustHave", "offers": {"@type": "Offer", "price": "48", "priceCurrency": "USD"}}
+              {"@type": "MenuItem", "name": "MustHave", "offers": {"@type": "Offer", "price": "48", "priceCurrency": "USD"}},
+              {"@type": "MenuItem", "name": "Tangiers", "offers": {"@type": "Offer", "price": "48", "priceCurrency": "USD"}}
             ]
           },
           {
@@ -193,7 +194,7 @@
           {"@type": "Question", "name": "Who can enter the lounge?", "acceptedAnswer": {"@type": "Answer", "text": "All patrons must be 21 or older, whether or not they intend to drink or smoke. Entry requires a valid ID: a U.S. passport, driver's license, military ID, or other federally recognized identification. It must be unexpired, not defaced, and it must match the person presenting it. The lounge's published policy allows an exception only for a privately scheduled event, and only when the venue approves it before the day of the event."}},
           {"@type": "Question", "name": "Do you take reservations, or are walk-ins welcome?", "acceptedAnswer": {"@type": "Answer", "text": "Walk-ins are always welcome, and you can use the draft request form on this page to let the host know you're coming. The form is not transmitted and does not hold a table, so call (407) 704-7993 to confirm with the lounge directly. For a larger party, use the private-event inquiry."}},
           {"@type": "Question", "name": "Can I book a private event or an hourly buyout?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — Cleopatra Hookah Lounge welcomes private celebrations, corporate functions, and full buyouts in a spacious setting with over 60 seats plus catering options. This page includes an inquiry form and four suggested package templates: Intimate Lounge Buyout, Royal Evening Package, Grand Celebration Buyout, and the lower-tier Reserved Section (a $500 minimum spend, no hourly buyout), each with sample draft rates. Final pricing, terms, and current capacity are pending management confirmation."}},
-          {"@type": "Question", "name": "Which shisha can I order, and can I mix four flavors?", "acceptedAnswer": {"@type": "Answer", "text": "The current menu lists four signature blends at $40: Pharaoh's Passion, Alexandria's Sweetness, Cleopatra's Kiss, and Strawberry Fields. Classics are Love 66 and LadyKiller at $40, and Blue Mist and Strawberry Margarita at $46. Specialty Darkside and MustHave are $48. A repack is $25, or $30 for a specialty tobacco. Build Your Own Hookah on this site lets you combine up to four published flavors and estimate the bowl. Brands shown on the earlier menu are Al Fakher, Starbuzz, Adalya, and Eternal Smoke. The earlier menu also referred to more than 200 varieties; treat that count as unconfirmed and ask your server what is in the lounge tonight."}},
+          {"@type": "Question", "name": "Which shisha can I order, and can I mix four flavors?", "acceptedAnswer": {"@type": "Answer", "text": "The current menu lists four signature blends at 40: Pharaoh's Passion, Alexandria's Sweetness, Cleopatra's Kiss, and Strawberry Fields. Classics are Love 66 and LadyKiller at 40, and Blue Mist and Strawberry Margarita at 46. Specialty Darkside, MustHave, and Tangiers are 48. A repack is 25, or 30 for a specialty tobacco. Build Your Own Hookah on this site lets you combine up to four published flavors and estimate the bowl. Brands shown on the earlier menu are Al Fakher, Starbuzz, Adalya, and Eternal Smoke. The earlier menu also referred to more than 200 varieties; treat that count as unconfirmed and ask your server what is in the lounge tonight."}},
           {"@type": "Question", "name": "Can I bring my own drinks or cigars?", "acceptedAnswer": {"@type": "Answer", "text": "Guests may bring beer, wine, or cigars in sealed containers, subject to a corkage or similar service fee. Hard liquor is not permitted on the premises, whether brought in or served. Cocktails on the current menu are made with 24% alcohol-by-volume wine-based liquor."}},
           {"@type": "Question", "name": "What should I wear?", "acceptedAnswer": {"@type": "Answer", "text": "The published dress policy embraces a relaxed and casual environment and a tasteful atmosphere. Wear attire that respects the room. A stricter dress code was not published."}},
           {"@type": "Question", "name": "What are your hours, and where are you?", "acceptedAnswer": {"@type": "Answer", "text": "We're open Monday through Friday from 5:00 PM to 2:00 AM, and Saturday and Sunday from 3:00 PM to 2:00 AM. Cleopatra Hookah Lounge is at 7733 Turkey Lake Rd #7733C, Orlando, FL 32819, on Turkey Lake Road in the Dr. Phillips area. The phone is (407) 704-7993."}},
@@ -302,14 +303,13 @@
         </div>
         <div class="view-tabs" role="tablist" aria-label="Hookah views">
           <button class="view-tab" id="tab-featured" type="button" role="tab" data-view="featured" aria-controls="panel-featured" aria-selected="true">Featured Selection</button>
-          <button class="view-tab" id="tab-makers" type="button" role="tab" data-view="makers" aria-controls="panel-makers" aria-selected="false" tabindex="-1">Choose by Manufacturer</button>
           <button class="view-tab" id="tab-build" type="button" role="tab" data-view="build" aria-controls="panel-build" aria-selected="false" tabindex="-1">Build Your Own Hookah</button>
         </div>
 
         <div class="view-panel" id="panel-featured" role="tabpanel" data-view="featured" aria-labelledby="tab-featured">
           <h3>Featured Selection</h3>
           <p class="group-label">Signature blends</p>
-          <p class="help">Re-pack available for $25.</p>
+          <p class="help">Re-pack available for 25.</p>
           <div class="blend-grid">
             <article class="blend-card">
               <div class="card-top">
@@ -317,7 +317,7 @@
                   <h4>Pharaoh's Passion</h4>
                   <p>Icy mango and passionfruit.</p>
                 </div>
-                <p class="price-tag"><small>Bowl</small>$40</p>
+                <p class="price-tag"><small>Bowl</small>40</p>
               </div>
             </article>
             <article class="blend-card">
@@ -327,7 +327,7 @@
                   <h4>Alexandria's Sweetness</h4>
                   <p>Watermelon, cool lime, and peach.</p>
                 </div>
-                <p class="price-tag"><small>Bowl</small>$40</p>
+                <p class="price-tag"><small>Bowl</small>40</p>
               </div>
             </article>
             <article class="blend-card">
@@ -337,7 +337,7 @@
                   <h4>Cleopatra's Kiss</h4>
                   <p>Cool lime, watermelon, honeydew, and passionfruit.</p>
                 </div>
-                <p class="price-tag"><small>Bowl</small>$40</p>
+                <p class="price-tag"><small>Bowl</small>40</p>
               </div>
             </article>
             <article class="blend-card">
@@ -347,60 +347,60 @@
                   <h4>Strawberry Fields</h4>
                   <p>Sweet strawberries, tart lime, watermelon, and a touch of Arctic Ice.</p>
                 </div>
-                <p class="price-tag"><small>Bowl</small>$40</p>
+                <p class="price-tag"><small>Bowl</small>40</p>
               </div>
             </article>
           </div>
 
           <div class="menu-block" style="margin-top:1rem">
             <h3>Classic flavors</h3>
-            <p class="help">Re-pack available for $25. LadyKiller, Blue Mist, and Strawberry Margarita were published without a manufacturer. They are in the builder under House menu. Love 66 is also on the Adalya and Eternal Smoke list.</p>
+            <p class="help">Re-pack available for 25. LadyKiller, Blue Mist, and Strawberry Margarita were published without a manufacturer. They are in the builder under House menu. Love 66 is also on the Adalya and Eternal Smoke list.</p>
             <div class="menu-line" data-catalog-item data-group="house" data-tier="standard" data-maker="House menu" data-name="LadyKiller">
               <div>
                 <h4>LadyKiller</h4>
                 <p>No tasting note was printed with this classic.</p>
               </div>
-              <p class="price-tag">$40</p>
+              <p class="price-tag">40</p>
             </div>
             <div class="menu-line">
               <div>
                 <h4>Love 66</h4>
                 <p>Passion fruit and watermelon with a cool finish. Tagged Adalya / Eternal Smoke in the builder.</p>
               </div>
-              <p class="price-tag">$40</p>
+              <p class="price-tag">40</p>
             </div>
             <div class="menu-line" data-catalog-item data-group="house" data-tier="classic46" data-maker="House menu" data-name="Blue Mist">
               <div>
                 <h4>Blue Mist</h4>
-                <p>Listed at $46. A published tasting note was not included.</p>
+                <p>Listed at 46. A published tasting note was not included.</p>
               </div>
-              <p class="price-tag">$46</p>
+              <p class="price-tag">46</p>
             </div>
             <div class="menu-line" data-catalog-item data-group="house" data-tier="classic46" data-maker="House menu" data-name="Strawberry Margarita">
               <div>
                 <h4>Strawberry Margarita</h4>
-                <p>Listed at $46. A published tasting note was not included.</p>
+                <p>Listed at 46. A published tasting note was not included.</p>
               </div>
-              <p class="price-tag">$46</p>
+              <p class="price-tag">46</p>
             </div>
           </div>
 
           <div class="menu-block" style="margin-top:1rem">
             <h3>Specialty flavors</h3>
-            <p class="help">For the connoisseur. Re-pack available for $30. Ask your server about tonight's specialty tins.</p>
+            <p class="help">For the connoisseur. Re-pack available for 30. Ask your server about tonight's specialty tins.</p>
             <div class="menu-line">
               <div>
                 <h4>Darkside</h4>
                 <p>Specialty tobacco. Your server confirms the flavor.</p>
               </div>
-              <p class="price-tag">$48</p>
+              <p class="price-tag">48</p>
             </div>
             <div class="menu-line">
               <div>
                 <h4>MustHave</h4>
                 <p>Specialty tobacco. Your server confirms the flavor.</p>
               </div>
-              <p class="price-tag">$48</p>
+              <p class="price-tag">48</p>
             </div>
           </div>
 
@@ -420,9 +420,53 @@
           </details>
         </div>
 
-        <div class="view-panel" id="panel-makers" role="tabpanel" data-view="makers" aria-labelledby="tab-makers" hidden>
+<div class="view-panel" id="panel-build" role="tabpanel" data-view="build" aria-labelledby="tab-build" hidden>
+          <h3>Build Your Own Hookah</h3>
+          <p class="lede">Choose up to four flavors, or browse the full flavor list by manufacturer. Signature blends on the featured list are finished bowls, so they are not single slots here. The estimate is 40 for a standard mix, 46 when Blue Mist or Strawberry Margarita is included, and 48 when Darkside, MustHave, or Tangiers is included.</p>
+          <div class="view-tabs sub-tabs" role="tablist" aria-label="Build Your Own Hookah views">
+            <button class="view-tab" id="subtab-builder" type="button" role="tab" data-subview="builder" aria-controls="subpanel-builder" aria-selected="true">Build Your Own</button>
+            <button class="view-tab" id="subtab-makers" type="button" role="tab" data-subview="makers" aria-controls="subpanel-makers" aria-selected="false" tabindex="-1">Choose your Manufacturer</button>
+          </div>
+
+          <div class="view-panel" id="subpanel-builder" role="tabpanel" data-subview="builder" aria-labelledby="subtab-builder">
+            <div class="builder">
+              <div class="builder-tools">
+                <div class="maker-filters" role="group" aria-label="Filter flavors by manufacturer">
+                  <button class="filter-chip" type="button" data-group="all" aria-pressed="true">All</button>
+                  <button class="filter-chip" type="button" data-group="alfakher" aria-pressed="false">Al Fakher</button>
+                  <button class="filter-chip" type="button" data-group="joint" aria-pressed="false">Adalya / Eternal Smoke</button>
+                  <button class="filter-chip" type="button" data-group="house" aria-pressed="false">House menu</button>
+                  <button class="filter-chip" type="button" data-group="darkside" aria-pressed="false">Darkside</button>
+                  <button class="filter-chip" type="button" data-group="musthave" aria-pressed="false">MustHave</button>
+                  <button class="filter-chip" type="button" data-group="tangiers" aria-pressed="false">Tangiers</button>
+                  <button class="filter-chip" type="button" data-group="starbuzz" aria-pressed="false">Starbuzz</button>
+                </div>
+                <label class="field">
+                  Search flavors
+                  <input class="flavor-search" id="flavor-search" type="search" placeholder="Search by flavor or brand" autocomplete="off">
+                </label>
+              </div>
+              <div class="flavor-grid" id="flavor-grid"></div>
+              <p class="flavor-empty" id="flavor-empty" hidden></p>
+              <aside class="bowl">
+                <h3>Your bowl</h3>
+                <p class="bowl-count" id="bowl-count">0 of 4 flavors</p>
+                <ul class="slots" id="bowl-slots"></ul>
+                <p class="bowl-price" id="bowl-price"><small>Bowl estimate</small>—</p>
+                <p class="bowl-detail" id="bowl-detail"></p>
+                <p class="bowl-message" id="bowl-message" role="status"></p>
+                <div class="bowl-actions">
+                  <button class="btn btn-gold" id="bowl-copy" type="button">Copy My Mix</button>
+                  <button class="btn btn-line" id="bowl-clear" type="button">Clear bowl</button>
+                </div>
+                <textarea id="mix-fallback" hidden readonly aria-label="Your hookah mix"></textarea>
+              </aside>
+            </div>
+          </div>
+
+          <div class="view-panel" id="subpanel-makers" role="tabpanel" data-subview="makers" aria-labelledby="subtab-makers" hidden>
           <h3>Choose by Manufacturer</h3>
-          <p class="lede">Al Fakher, Starbuzz, Adalya, and Eternal Smoke are the brands shown on the earlier menu. Darkside and MustHave are the current specialty listings. Flavors stay under the brand the menu actually gave them.</p>
+          <p class="lede">Al Fakher, Starbuzz, Adalya, and Eternal Smoke are the brands shown on the earlier menu. Darkside, MustHave, and Tangiers are the current specialty listings. Flavors stay under the brand the menu actually gave them.</p>
           <div class="brand-grid">
             <article class="brand-card">
               <header>
@@ -473,7 +517,7 @@
                 <p>The earlier menu headed these flavors “Adalya &amp; Eternal Smoke” and did not assign each tin to one brand. In the builder they are tagged Adalya / Eternal Smoke.</p>
               </header>
               <ul class="flavor-list">
-                <li data-catalog-item data-group="joint" data-tier="standard" data-maker="Adalya / Eternal Smoke" data-name="Love 66"><strong>Love 66</strong><span>A tropical fusion of passion fruit and watermelon with a cool, refreshing finish. Also listed as a $40 classic.</span></li>
+                <li data-catalog-item data-group="joint" data-tier="standard" data-maker="Adalya / Eternal Smoke" data-name="Love 66"><strong>Love 66</strong><span>A tropical fusion of passion fruit and watermelon with a cool, refreshing finish. Also listed as a 40 classic.</span></li>
                 <li data-catalog-item data-group="joint" data-tier="standard" data-maker="Adalya / Eternal Smoke" data-name="Mi Amor"><strong>Mi Amor</strong><span>A sweet and tangy blend of exotic fruits with a smooth undertone.</span></li>
                 <li data-catalog-item data-group="joint" data-tier="standard" data-maker="Adalya / Eternal Smoke" data-name="Watermelon Lit"><strong>Watermelon Lit</strong><span>A vibrant, juicy watermelon explosion with a refreshing kick.</span></li>
                 <li data-catalog-item data-group="joint" data-tier="standard" data-maker="Adalya / Eternal Smoke" data-name="Blueberry Lit"><strong>Blueberry Lit</strong><span>A bold and sweet blueberry burst with an electrifying edge.</span></li>
@@ -504,60 +548,34 @@
             <article class="brand-card">
               <header>
                 <h4>Darkside</h4>
-                <p>Current specialty listing at $48. Ask your server which tin is pouring tonight. Adding Darkside to a custom bowl sets the estimate at $48.</p>
+                <p>Current specialty listing at 48. Ask your server which tin is pouring tonight. Adding Darkside to a custom bowl sets the estimate at 48.</p>
               </header>
               <ul class="flavor-list">
-                <li data-catalog-item data-group="darkside" data-tier="specialty" data-maker="Darkside" data-name="Darkside"><strong>Darkside</strong><span>Tin confirmed with your server. Specialty bowl, $48.</span></li>
+                <li data-catalog-item data-group="darkside" data-tier="specialty" data-maker="Darkside" data-name="Darkside"><strong>Darkside</strong><span>Tin confirmed with your server. Specialty bowl, 48.</span></li>
               </ul>
             </article>
 
             <article class="brand-card">
               <header>
                 <h4>MustHave</h4>
-                <p>Current specialty listing at $48. Ask your server which tin is pouring tonight. Adding MustHave to a custom bowl sets the estimate at $48.</p>
+                <p>Current specialty listing at 48. Ask your server which tin is pouring tonight. Adding MustHave to a custom bowl sets the estimate at 48.</p>
               </header>
               <ul class="flavor-list">
-                <li data-catalog-item data-group="musthave" data-tier="specialty" data-maker="MustHave" data-name="MustHave"><strong>MustHave</strong><span>Tin confirmed with your server. Specialty bowl, $48.</span></li>
+                <li data-catalog-item data-group="musthave" data-tier="specialty" data-maker="MustHave" data-name="MustHave"><strong>MustHave</strong><span>Tin confirmed with your server. Specialty bowl, 48.</span></li>
+              </ul>
+            </article>
+            <article class="brand-card">
+              <header>
+                <h4>Tangiers</h4>
+                <p>Current specialty listing at 48. Ask your server which tin is pouring tonight. Adding Tangiers to a custom bowl sets the estimate at 48.</p>
+              </header>
+              <ul class="flavor-list">
+                <li data-catalog-item data-group="tangiers" data-tier="specialty" data-maker="Tangiers" data-name="Tangiers"><strong>Tangiers</strong><span>Tin confirmed with your server. Specialty bowl, 48.</span></li>
               </ul>
             </article>
           </div>
         </div>
 
-        <div class="view-panel" id="panel-build" role="tabpanel" data-view="build" aria-labelledby="tab-build" hidden>
-          <h3>Build Your Own Hookah</h3>
-          <p class="lede">Choose up to four flavors. Signature blends on the featured list are finished bowls, so they are not single slots here. The estimate is $40 for a standard mix, $46 when Blue Mist or Strawberry Margarita is included, and $48 when Darkside or MustHave is included.</p>
-          <div class="builder">
-            <div class="builder-tools">
-              <div class="maker-filters" role="group" aria-label="Filter flavors by manufacturer">
-                <button class="filter-chip" type="button" data-group="all" aria-pressed="true">All</button>
-                <button class="filter-chip" type="button" data-group="alfakher" aria-pressed="false">Al Fakher</button>
-                <button class="filter-chip" type="button" data-group="joint" aria-pressed="false">Adalya / Eternal Smoke</button>
-                <button class="filter-chip" type="button" data-group="house" aria-pressed="false">House menu</button>
-                <button class="filter-chip" type="button" data-group="darkside" aria-pressed="false">Darkside</button>
-                <button class="filter-chip" type="button" data-group="musthave" aria-pressed="false">MustHave</button>
-                <button class="filter-chip" type="button" data-group="starbuzz" aria-pressed="false">Starbuzz</button>
-              </div>
-              <label class="field">
-                Search flavors
-                <input class="flavor-search" id="flavor-search" type="search" placeholder="Search by flavor or brand" autocomplete="off">
-              </label>
-            </div>
-            <div class="flavor-grid" id="flavor-grid"></div>
-            <p class="flavor-empty" id="flavor-empty" hidden></p>
-            <aside class="bowl">
-              <h3>Your bowl</h3>
-              <p class="bowl-count" id="bowl-count">0 of 4 flavors</p>
-              <ul class="slots" id="bowl-slots"></ul>
-              <p class="bowl-price" id="bowl-price"><small>Bowl estimate</small>—</p>
-              <p class="bowl-detail" id="bowl-detail"></p>
-              <p class="bowl-message" id="bowl-message" role="status"></p>
-              <div class="bowl-actions">
-                <button class="btn btn-gold" id="bowl-copy" type="button">Copy My Mix</button>
-                <button class="btn btn-line" id="bowl-clear" type="button">Clear bowl</button>
-              </div>
-              <textarea id="mix-fallback" hidden readonly aria-label="Your hookah mix"></textarea>
-            </aside>
-          </div>
         </div>
       </div>
     </section>
@@ -583,7 +601,7 @@
                 <p class="pick">Crisp, refreshing, and full of flavor</p>
                 <h4>Blue Lotus</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Gin, Blue Curaçao, triple sec, and fresh lemon.</p>
           </article>
@@ -594,7 +612,7 @@
                 <p class="pick">Our take on a classic</p>
                 <h4>The Egyptian Mule</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Vodka, fresh lime, honey, bitters, ginger beer, and grenadine.</p>
           </article>
@@ -605,7 +623,7 @@
                 <p class="pick">Layers of flavor</p>
                 <h4>The Crimson Crown</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Whiskey, peach purée, fresh lemon, date syrup, bitters, topped with red wine.</p>
           </article>
@@ -616,7 +634,7 @@
                 <p class="pick">Tropical and velvety</p>
                 <h4>Queen of De-Nile</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Coconut rum, coconut cream, strawberry purée, fresh lemon, vanilla, topped with prosecco.</p>
           </article>
@@ -627,7 +645,7 @@
                 <p class="pick">Bold, rich, and the right amount of sweetness</p>
                 <h4>Eye Of Horus</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Cognac, coffee liqueur, Irish cream liqueur, espresso.</p>
           </article>
@@ -638,7 +656,7 @@
                 <p class="pick">A taste of royalty</p>
                 <h4>Pharaoh's Gold</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Amaretto-like liqueur, cognac, pineapple juice, fresh lemon, honey, bitters, grenadine.</p>
           </article>
@@ -649,7 +667,7 @@
                 <p class="pick">A rush of flavor with bite</p>
                 <h4>Scorpion's Ember</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Brown tequila, mango cordial, fresh lime, agave nectar, Tajin rim, and a pinch of cayenne.</p>
           </article>
@@ -660,7 +678,7 @@
                 <p class="pick">Bold taste for one that is bold</p>
                 <h4>An Old Fashioned Egypt</h4>
               </div>
-              <p class="price-tag">$15</p>
+              <p class="price-tag">15</p>
             </div>
             <p class="ingredients">Whiskey, cognac, date syrup, hot honey, bitters, orange twist.</p>
           </article>
@@ -671,7 +689,7 @@
                 <p class="pick">For a light and elegant evening</p>
                 <h4>Cairo 75</h4>
               </div>
-              <p class="price-tag">$18</p>
+              <p class="price-tag">18</p>
             </div>
             <p class="ingredients">Gin, fresh lemon, honey, bitters, prosecco.</p>
           </article>
@@ -685,56 +703,56 @@
               <h4>House Wine</h4>
               <p>Glass / bottle</p>
             </div>
-            <p class="wine-price">$10 / $38</p>
+            <p class="wine-price">10 / 38</p>
           </div>
           <div class="wine-row">
             <div>
               <h4>House Sparkling Wine</h4>
               <p>Glass / bottle</p>
             </div>
-            <p class="wine-price">$14 / $50</p>
+            <p class="wine-price">14 / 50</p>
           </div>
           <div class="wine-row">
             <div>
               <h4>Featured Red Wine</h4>
               <p>Please ask our host about our featured selection.</p>
             </div>
-            <p class="wine-price">$50</p>
+            <p class="wine-price">50</p>
           </div>
           <div class="wine-row">
             <div>
               <h4>House Rosé</h4>
               <p>Bottle</p>
             </div>
-            <p class="wine-price">$50</p>
+            <p class="wine-price">50</p>
           </div>
           <div class="wine-row">
             <div>
               <h4>Korbel</h4>
               <p>Bottle</p>
             </div>
-            <p class="wine-price">$100</p>
+            <p class="wine-price">100</p>
           </div>
           <div class="wine-row">
             <div>
               <h4>Moët</h4>
               <p>Bottle</p>
             </div>
-            <p class="wine-price">$250</p>
+            <p class="wine-price">250</p>
           </div>
         </div>
         <div class="beer-grid" style="margin-top:1rem">
           <article class="beer-card">
             <div class="card-top">
               <h3>Domestic beer</h3>
-              <p class="price-tag">$7</p>
+              <p class="price-tag">7</p>
             </div>
             <p>Bud Light Lime, Michelob Ultra, Yuengling, Miller Lite, Corona.</p>
           </article>
           <article class="beer-card">
             <div class="card-top">
               <h3>Imported beer</h3>
-              <p class="price-tag">$8</p>
+              <p class="price-tag">8</p>
             </div>
             <p>Heineken, Stella Artois, Beirut, Almaza.</p>
           </article>
@@ -826,11 +844,23 @@
                 <textarea id="reserve-notes" name="notes" maxlength="600" placeholder="Birthday, anniversary, or anything the host should know"></textarea>
                 <p class="error" id="reserve-notes-error"></p>
               </div>
+              <div class="field span-2">
+                <label for="reserve-hookah">Choose your hookah</label>
+                <select id="reserve-hookah" name="hookah">
+                  <option value="">No preference — ask my server</option>
+                </select>
+                <p class="help">Populated from the published hookah flavor and manufacturer list on this page. Your server confirms availability.</p>
+                <p class="error" id="reserve-hookah-error"></p>
+              </div>
               <div class="check span-2">
                 <input id="reserve-age" name="age" type="checkbox" required>
                 <label for="reserve-age">I confirm that every guest in this party is 21 or older and will bring a valid, unexpired ID. <span class="req">(required)</span></label>
               </div>
               <p class="error span-2" id="reserve-age-error"></p>
+              <div class="check span-2">
+                <input id="reserve-marketing" name="marketing" type="checkbox" checked>
+                <label for="reserve-marketing">Send me updates about events and offers. My information is kept private and is never shared with outside entities.</label>
+              </div>
             </div>
             <div class="form-actions">
               <button class="btn btn-gold" type="submit">Submit draft request</button>
@@ -1083,8 +1113,8 @@
           <article class="cigar-card">
             <h3>At the table</h3>
             <ul>
-              <li>A house wine glass ($10) or bottle ($38) is the straightforward pairing with a house cigar.</li>
-              <li>House sparkling is $14 a glass or $50 a bottle. Korbel is $100 and Moët is $250 when the table wants a bottle.</li>
+              <li>A house wine glass (10) or bottle (38) is the straightforward pairing with a house cigar.</li>
+              <li>House sparkling is 14 a glass or 50 a bottle. Korbel is 100 and Moët is 250 when the table wants a bottle.</li>
               <li>Take it in the lounge seating. The host places you. Tasteful, relaxed dress and the conduct rules still apply.</li>
             </ul>
           </article>
@@ -1224,7 +1254,7 @@
           </div>
           <div class="faq-item">
             <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Which shisha can I order, and can I mix four flavors?</button></h3>
-            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p>The current menu lists four signature blends at $40: Pharaoh's Passion, Alexandria's Sweetness, Cleopatra's Kiss, and Strawberry Fields. Classics are Love 66 and LadyKiller at $40, and Blue Mist and Strawberry Margarita at $46. Specialty Darkside and MustHave are $48. A repack is $25, or $30 for a specialty tobacco. Build Your Own Hookah on this site lets you combine up to four published flavors and estimate the bowl. Brands shown on the earlier menu are Al Fakher, Starbuzz, Adalya, and Eternal Smoke. The earlier menu also referred to more than 200 varieties; treat that count as unconfirmed and ask your server what is in the lounge tonight.</p></div>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p>The current menu lists four signature blends at 40: Pharaoh's Passion, Alexandria's Sweetness, Cleopatra's Kiss, and Strawberry Fields. Classics are Love 66 and LadyKiller at 40, and Blue Mist and Strawberry Margarita at 46. Specialty Darkside, MustHave, and Tangiers are 48. A repack is 25, or 30 for a specialty tobacco. Build Your Own Hookah on this site lets you combine up to four published flavors and estimate the bowl. Brands shown on the earlier menu are Al Fakher, Starbuzz, Adalya, and Eternal Smoke. The earlier menu also referred to more than 200 varieties; treat that count as unconfirmed and ask your server what is in the lounge tonight.</p></div>
           </div>
           <div class="faq-item">
             <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Can I bring my own drinks or cigars?</button></h3>
@@ -1304,6 +1334,10 @@
     <div class="age-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-text">
       <h2 id="age-gate-title">You must be 21+ to enter</h2>
       <p id="age-gate-text">Cleopatra Hookah Lounge is a 21+ indoor smoking and retail tobacco lounge, per Federal and Florida Tobacco 21 law. Please confirm you are 21 or older to continue.</p>
+      <div class="check age-gate-check">
+        <input id="age-gate-consent" name="age-gate-consent" type="checkbox" checked>
+        <label for="age-gate-consent">Send me updates about events and offers. My information is kept private and is never shared with outside entities.</label>
+      </div>
       <div class="form-actions">
         <button class="btn btn-gold" id="age-gate-yes" type="button">I am 21 or older</button>
         <button class="btn btn-line" id="age-gate-no" type="button">I am under 21</button>

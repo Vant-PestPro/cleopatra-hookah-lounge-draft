@@ -1485,6 +1485,11 @@ details.earlier summary {
 
 .age-gate-dialog .form-actions { justify-content: center; }
 
+.age-gate-dialog .check {
+  text-align: left;
+  margin: 1rem 0;
+}
+
 .age-gate-note { color: var(--danger); font-weight: 500; }
 
 body.age-gate-open { overflow: hidden; }
