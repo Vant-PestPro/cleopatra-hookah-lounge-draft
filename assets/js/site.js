@@ -966,7 +966,7 @@
       "DTEND:" + dtEnd,
       "SUMMARY:" + esc(title) + " (draft, not a confirmed event)",
       "DESCRIPTION:" + esc("Draft flyer template from Cleopatra Hookah Lounge's draft website. Not a confirmed lounge event. 21+ with valid ID."),
-      "LOCATION:" + esc("7733 Turkey Lake Rd #773C, Orlando, FL 32819"),
+      "LOCATION:" + esc("7733 Turkey Lake Rd #7733C, Orlando, FL 32819"),
       "END:VEVENT",
       "END:VCALENDAR"
     ];
