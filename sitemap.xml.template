@@ -1,0 +1,40 @@
+<!--
+  sitemap.xml.template — DRAFT, not live.
+
+  This is a well-commented stub. DO NOT rename this to sitemap.xml and submit it
+  to Search Console until all of the following are true:
+    1. A real production domain has been chosen and DNS/hosting is live.
+    2. robots.txt no longer disallows all crawling (remove "Disallow: /").
+    3. index.html's <meta name="robots" content="noindex, nofollow"> tag has
+       been removed (or changed to an indexable value).
+    4. Every <loc> URL below has been updated to the real production domain.
+    5. <lastmod> dates have been updated to reflect actual publish dates.
+
+  To activate at launch:
+    1. Replace https://REPLACE_WITH_PRODUCTION_DOMAIN.example/ below with the
+       real domain for every <loc> entry.
+    2. Rename this file to sitemap.xml (remove the .template extension).
+    3. Add a `Sitemap:` line pointing to it in robots.txt.
+    4. Submit the sitemap URL in Google Search Console / Bing Webmaster Tools.
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://REPLACE_WITH_PRODUCTION_DOMAIN.example/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_PRODUCTION_DOMAIN.example/terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_PRODUCTION_DOMAIN.example/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
+-->

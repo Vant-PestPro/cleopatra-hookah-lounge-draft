@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Cleopatra Hookah Lounge — Dr. Phillips, Orlando (draft placeholder share image)">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="8%" r="75%">
+      <stop offset="0%" stop-color="#4B3049" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="18" y="18" width="1164" height="594" fill="none" stroke="#C4A46A" stroke-width="2" stroke-opacity="0.55"/>
+  <g transform="translate(600 230)">
+    <path d="M0 150 C0 150 -108 72 -108 0 C-108 -48 -66 -72 0 -24 C66 -72 108 -48 108 0 C108 72 0 150 0 150 Z" fill="none" stroke="#E8D5A3" stroke-width="5"/>
+    <path d="M0 150 V-54" stroke="#6C9CB2" stroke-width="3.5"/>
+    <path d="M0 -6 C-18 -24 -33 -51 -24 -72" fill="none" stroke="#E8D5A3" stroke-width="3.5"/>
+    <path d="M0 -6 C18 -24 33 -51 24 -72" fill="none" stroke="#E8D5A3" stroke-width="3.5"/>
+  </g>
+  <text x="600" y="430" text-anchor="middle" font-family="Georgia, 'EB Garamond', serif" font-size="64" font-weight="600" fill="#F6F1E7">Cleopatra Hookah Lounge</text>
+  <text x="600" y="474" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#E8D5A3">Dr. Phillips &#183; Orlando &#183; 21+</text>
+  <text x="600" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="3" fill="#6C9CB2">DRAFT PLACEHOLDER SHARE IMAGE — REPLACE BEFORE LAUNCH</text>
+</svg>

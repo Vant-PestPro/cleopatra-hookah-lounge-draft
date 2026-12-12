@@ -86,7 +86,10 @@
       });
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeNav();
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        closeNav();
+        toggle.focus();
+      }
     });
   }
 
@@ -149,8 +152,9 @@
   function applyHash() {
     var raw = decodeURIComponent((location.hash || "#welcome").replace(/^#/, ""));
     closeNav();
-    if (raw === "hookah-build" || raw === "build") {
+    if (raw === "build" || raw.indexOf("hookah-build") === 0) {
       setView("build");
+      applyMixFromHash(raw);
       scrollToId("hookah");
       setCurrent("hookah");
       return;
@@ -311,13 +315,46 @@
     }
     bowl.push(item);
     renderBowl();
+    syncMixHash();
     setMessage("Added " + item.name + " (" + item.maker + "). " + bowl.length + " of 4.");
   }
 
   function removeFlavor(name) {
     bowl = bowl.filter(function (item) { return item.name !== name; });
     renderBowl();
+    syncMixHash();
     setMessage("Removed " + name + ". " + bowl.length + " of 4.");
+  }
+
+  /* Shareable mix link: the current bowl is reflected in the URL hash
+     (e.g. #hookah-build:LadyKiller,Blue%20Mist) via history.replaceState,
+     so copying the address bar link restores the same selection on load.
+     This is in addition to the existing "Copy My Mix" clipboard text feature. */
+  function encodeMixHash() {
+    if (!bowl.length) return "hookah-build";
+    return "hookah-build:" + encodeURIComponent(bowl.map(function (i) { return i.name; }).join(","));
+  }
+
+  function syncMixHash() {
+    if (!history.replaceState) return;
+    var hash = "#" + encodeMixHash();
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+  }
+
+  function applyMixFromHash(raw) {
+    var colon = raw.indexOf(":");
+    if (colon === -1) return;
+    var payload = raw.slice(colon + 1);
+    if (!payload) return;
+    payload.split(",").forEach(function (name) {
+      name = name.trim();
+      if (!name || bowl.length >= MAX_FLAVORS) return;
+      if (bowl.some(function (f) { return f.name === name; })) return;
+      var match = catalog.filter(function (c) { return c.name === name; })[0];
+      if (match) bowl.push(match);
+    });
+    renderBowl();
+    renderFlavorButtons();
   }
 
   function renderFlavorButtons() {
@@ -383,6 +420,7 @@
         }
         bowl = [];
         renderBowl();
+        syncMixHash();
         setMessage("Bowl cleared.");
       });
     }
@@ -885,6 +923,138 @@
     });
   }
 
+  /* Add-to-calendar: client-side .ics download, no backend. */
+  function parseClockToMinutes(str) {
+    var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec((str || "").trim());
+    if (!m) return null;
+    var h = Number(m[1]) % 12;
+    if (/pm/i.test(m[3])) h += 12;
+    return h * 60 + Number(m[2]);
+  }
+
+  function icsLocalStamp(dateIso, minutes, dayOffset) {
+    var bits = dateIso.split("-").map(Number);
+    var d = new Date(bits[0], bits[1] - 1, bits[2] + (dayOffset || 0));
+    var hh = Math.floor(minutes / 60);
+    var mm = minutes % 60;
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(hh) + pad(mm) + "00";
+  }
+
+  function downloadIcsForCard(card) {
+    var dateIso = card.getAttribute("data-date");
+    var timeRange = card.getAttribute("data-time") || "";
+    var title = card.getAttribute("data-title") || "Cleopatra Hookah Lounge event";
+    if (!dateIso) return;
+    var parts = timeRange.split(/[\u2013-]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var startMin = parseClockToMinutes(parts[0]);
+    var endMin = parts.length > 1 ? parseClockToMinutes(parts[1]) : null;
+    if (startMin == null) startMin = 21 * 60;
+    var endDayOffset = (endMin != null && endMin <= startMin) ? 1 : 0;
+    var dtStart = icsLocalStamp(dateIso, startMin, 0);
+    var dtEnd = endMin != null ? icsLocalStamp(dateIso, endMin, endDayOffset) : icsLocalStamp(dateIso, startMin + 120, 0);
+    var dtStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    var uid = "cleopatra-" + dateIso + "-" + title.replace(/\W+/g, "-").toLowerCase() + "@draft.local";
+    function esc(text) { return String(text).replace(/([,;])/g, "\\$1"); }
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Cleopatra Hookah Lounge//Draft Site//EN",
+      "BEGIN:VEVENT",
+      "UID:" + uid,
+      "DTSTAMP:" + dtStamp,
+      "DTSTART:" + dtStart,
+      "DTEND:" + dtEnd,
+      "SUMMARY:" + esc(title) + " (draft, not a confirmed event)",
+      "DESCRIPTION:" + esc("Draft flyer template from Cleopatra Hookah Lounge's draft website. Not a confirmed lounge event. 21+ with valid ID."),
+      "LOCATION:" + esc("7733 Turkey Lake Rd #773C, Orlando, FL 32819"),
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    var ics = lines.join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "cleopatra-hookah-" + dateIso + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function initIcs() {
+    $all("[data-ics]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".event-card");
+        if (card) downloadIcsForCard(card);
+      });
+    });
+  }
+
+  /* Subtle scroll-reveal; fully disabled under prefers-reduced-motion. */
+  function initReveal() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var targets = $all(".section-head, .stat-grid, .blend-grid, .brand-grid, .cocktail-grid, .package-grid, .cigar-grid, .beer-grid, .event-list, .faq, .builder");
+    if (!targets.length) return;
+    targets.forEach(function (el) { el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* 21+ age gate, sessionStorage so it does not reshow every page in the session. */
+  function initAgeGate() {
+    var gate = $("#age-gate");
+    if (!gate) return;
+    var KEY = "cleopatra_age_gate_ok";
+    var already = false;
+    try { already = sessionStorage.getItem(KEY) === "yes"; } catch (err) { already = false; }
+    if (already) return;
+    var yes = $("#age-gate-yes");
+    var no = $("#age-gate-no");
+    var blocked = $("#age-gate-blocked");
+    gate.hidden = false;
+    document.body.classList.add("age-gate-open");
+    if (yes) yes.focus();
+    function trap(e) {
+      if (e.key !== "Tab") return;
+      var items = focusable(gate);
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", trap);
+    if (yes) {
+      yes.addEventListener("click", function () {
+        try { sessionStorage.setItem(KEY, "yes"); } catch (err) { /* private mode: gate reshows next load */ }
+        gate.hidden = true;
+        document.body.classList.remove("age-gate-open");
+        document.removeEventListener("keydown", trap);
+      });
+    }
+    if (no) {
+      no.addEventListener("click", function () {
+        no.hidden = true;
+        if (yes) yes.hidden = true;
+        if (blocked) blocked.hidden = false;
+      });
+    }
+  }
+
   function initFaq() {
     $all(".faq-q").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -904,6 +1074,7 @@
   }
 
   function init() {
+    initAgeGate();
     initNav();
     initSpy();
     initViews();
@@ -912,7 +1083,9 @@
     initCatering();
     initPlaylist();
     initCalendar();
+    initIcs();
     initFaq();
+    initReveal();
     window.addEventListener("hashchange", applyHash);
     if (location.hash) applyHash();
     else setCurrent("welcome");

@@ -1,0 +1,21 @@
+{
+  "name": "Cleopatra Hookah Lounge (Draft)",
+  "short_name": "Cleopatra Hookah",
+  "description": "Draft, non-production website for Cleopatra Hookah Lounge, Dr. Phillips, Orlando.",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#09090B",
+  "background_color": "#09090B",
+  "display": "standalone",
+  "start_url": "."
+}
