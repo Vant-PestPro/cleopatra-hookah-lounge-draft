@@ -139,24 +139,12 @@ a:hover { color: #fff; }
 
 .brand:hover { color: var(--ivory); }
 
-.brand-mark { width: 36px; height: 36px; flex: none; }
-
-.brand-name {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.brand-sub {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
+.brand-mark {
+  height: clamp(28px, 7vw, 40px);
+  width: auto;
+  max-width: 44vw;
+  object-fit: contain;
+  flex: none;
 }
 
 .nav-toggle {
@@ -363,11 +351,18 @@ a:hover { color: #fff; }
 
 .hero-art { margin: 0; }
 
-.hero-art svg { width: min(100%, 460px); height: auto; margin-inline: auto; }
+.hero-art img {
+  width: min(100%, 460px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
 
 @media (min-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr); }
-  .hero-art svg { margin-inline: 0 0 auto; }
+  .hero-art img { margin-inline: 0 0 auto; }
 }
 
 /* Story + stats ------------------------------------------ */
@@ -896,6 +891,27 @@ details.earlier summary {
 
 .ingredients { margin: 0.55rem 0 0; font-size: 0.92rem; }
 
+.cocktail-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin: 0 0 0.85rem;
+  border: 1px solid var(--line);
+}
+
+.drinks-lead {
+  margin: 1.25rem 0 0;
+  max-width: 280px;
+}
+
+.drinks-lead img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
 .wine-list { margin-top: 0.4rem; }
 
 .wine-row {
@@ -1406,6 +1422,12 @@ details.earlier summary {
 .site-footer address {
   font-style: normal;
   color: var(--ivory-dim);
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  margin: 0 0 0.9rem;
 }
 
 .site-footer a { color: var(--gold-2); }
