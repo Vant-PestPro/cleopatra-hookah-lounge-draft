@@ -1028,7 +1028,19 @@
     });
   }
 
-  /* Subtle scroll-reveal; fully disabled under prefers-reduced-motion. */
+  /* Subtle scroll-reveal; fully disabled under prefers-reduced-motion.
+     threshold must stay 0 (not a fraction like 0.12): several targets here
+     (cocktail-grid, beer-grid, package-grid, cigar-grid, event-list, faq) are
+     full card grids that stack into a single tall column on narrow mobile
+     widths, well over 7000px tall in some cases. A percentage threshold
+     requires that fraction of the TARGET's own height to be on screen at
+     once, and a target taller than viewportHeight / threshold can never
+     reach that ratio (max visible ratio while scrolling through the middle
+     of a too-tall element is just viewportHeight / targetHeight), so it
+     would stay opacity:0 forever, which is exactly the permanent blank
+     section the owner reported under Specialty Cocktails. threshold:0 fires
+     as soon as any part of the target enters the (rootMargin-adjusted)
+     viewport, which works regardless of how tall the target is. */
   function initReveal() {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -1042,7 +1054,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
     targets.forEach(function (el) { io.observe(el); });
   }
 
