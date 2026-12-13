@@ -145,6 +145,9 @@ a:hover { color: #fff; }
   max-width: 44vw;
   object-fit: contain;
   flex: none;
+  background: rgba(244, 236, 219, 0.92);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
 }
 
 .nav-toggle {
@@ -353,7 +356,7 @@ a:hover { color: #fff; }
 
 .hero-art img {
   width: min(100%, 460px);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   margin-inline: auto;
   border: 1px solid var(--line);
@@ -1428,6 +1431,9 @@ details.earlier summary {
   height: 48px;
   width: auto;
   margin: 0 0 0.9rem;
+  background: rgba(244, 236, 219, 0.92);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
 }
 
 .site-footer a { color: var(--gold-2); }
